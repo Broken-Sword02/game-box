@@ -14,7 +14,7 @@ class AlienInvasion:
 
         self.clock = pygame.time.Clock()
         self.settings = Settings()
-
+        self.fullscreen = False
         self.screen = pygame.display.set_mode(
             (self.settings.screen_width, self.settings.screen_height),
             self.settings.screen_modes)
@@ -26,6 +26,7 @@ class AlienInvasion:
         """Start the main loop for the game."""
         while True:
             self._check_events()
+            self.ship.update()
             self._update_screen()
             self.clock.tick(60)
 
@@ -34,9 +35,40 @@ class AlienInvasion:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
-
-            if event.type == pygame.VIDEORESIZE:
+            elif event.type == pygame.VIDEORESIZE:
                 self.ship.reposition()
+            elif event.type == pygame.KEYDOWN:
+                self._check_keydown_event(event)             
+            elif event.type == pygame.KEYUP:
+                self._check_keyup_event(event)
+
+    def _check_keyup_event(self, event):
+        if event.key == pygame.K_RIGHT:
+            self.ship.moving["x"] -= 1
+        elif event.key == pygame.K_LEFT:
+            self.ship.moving["x"] += 1
+        elif event.key == pygame.K_UP:
+            self.ship.moving["y"] += 1
+        elif event.key == pygame.K_DOWN:
+            self.ship.moving["y"] -= 1
+        elif event.key == pygame.K_F11:
+            self.set_fullscreen()
+        elif event.key == pygame.K_ESCAPE and self.fullscreen:
+            self.set_fullscreen()
+        
+    def _check_keydown_event(self, event):
+        if event.key == pygame.K_RIGHT:
+            self.ship.moving["x"] += 1
+        elif event.key == pygame.K_LEFT:
+            self.ship.moving["x"] -= 1
+        elif event.key == pygame.K_UP:
+            self.ship.moving["y"] -= 1
+        elif event.key == pygame.K_DOWN:
+            self.ship.moving["y"] += 1
+
+    def set_fullscreen(self):
+        pygame.display.toggle_fullscreen()
+        self.fullscreen = not self.fullscreen
 
     def _update_screen(self):
         """Update images on the screen, and flip to the new screen."""
