@@ -1,13 +1,11 @@
 import pygame
 
-from game.settings import Settings
-
 class ShipDesign:
     """A class to manage the design and color of ship."""
 
-    def __init__(self):
+    def __init__(self, settings):
         """Initialize the ship design and size"""
-        self.settings = Settings()
+        self.settings = settings
         self.ship_design = self.settings.ship_design
         self.ship_color = self.settings.ship_color
 
@@ -31,8 +29,8 @@ class Ship:
         """Initialize the ship and set its starting position."""
         self.screen = ai_game.screen
         self.screen_rect = ai_game.screen.get_rect()
-        self.design = ShipDesign()
-        self.settings = Settings()
+        self.settings = ai_game.settings
+        self.design = ShipDesign(self.settings)
         self.reposition()
 
         # Movement flag; start with a ship that's not moving.
